@@ -3,14 +3,10 @@
 ========================================= */
 
 const heroTitle =
-    document.getElementById(
-        "interactive-hero-title"
-    );
+    document.getElementById("interactive-hero-title");
 
 const heroHeading =
-    document.querySelector(
-        ".about-hero-heading"
-    );
+    document.querySelector(".about-hero-heading");
 
 if (
     heroTitle &&
@@ -19,83 +15,71 @@ if (
         "(hover: hover) and (pointer: fine)"
     ).matches
 ) {
-    heroHeading.addEventListener(
-        "mousemove",
-        (event) => {
+    heroHeading.addEventListener("mousemove", (event) => {
+        const rect =
+            heroHeading.getBoundingClientRect();
 
-            const rect =
-                heroHeading.getBoundingClientRect();
+        const mouseX =
+            (event.clientX - rect.left) / rect.width;
 
-            const mouseX =
-                (event.clientX - rect.left) /
-                rect.width;
+        const mouseY =
+            (event.clientY - rect.top) / rect.height;
 
-            const mouseY =
-                (event.clientY - rect.top) /
-                rect.height;
+        const normalizedX =
+            (mouseX - 0.5) * 2;
 
-            const normalizedX =
-                (mouseX - 0.5) * 2;
+        const normalizedY =
+            (mouseY - 0.5) * 2;
 
-            const normalizedY =
-                (mouseY - 0.5) * 2;
+        const shadowX =
+            5 - normalizedX * 8;
 
-            const shadowX =
-                5 - normalizedX * 8;
+        const shadowY =
+            5 - normalizedY * 6;
 
-            const shadowY =
-                5 - normalizedY * 6;
+        const distance = Math.min(
+            1,
+            Math.sqrt(
+                normalizedX * normalizedX +
+                normalizedY * normalizedY
+            )
+        );
 
-            const distance =
-                Math.min(
-                    1,
-                    Math.sqrt(
-                        normalizedX * normalizedX +
-                        normalizedY * normalizedY
-                    )
-                );
+        const opacity =
+            0.09 + distance * 0.04;
 
-            const opacity =
-                0.09 + distance * 0.04;
+        heroTitle.style.setProperty(
+            "--hero-shadow-x",
+            `${shadowX}px`
+        );
 
-            heroTitle.style.setProperty(
-                "--hero-shadow-x",
-                `${shadowX}px`
-            );
+        heroTitle.style.setProperty(
+            "--hero-shadow-y",
+            `${shadowY}px`
+        );
 
-            heroTitle.style.setProperty(
-                "--hero-shadow-y",
-                `${shadowY}px`
-            );
+        heroTitle.style.setProperty(
+            "--hero-shadow-opacity",
+            opacity
+        );
+    });
 
-            heroTitle.style.setProperty(
-                "--hero-shadow-opacity",
-                opacity
-            );
-        }
-    );
+    heroHeading.addEventListener("mouseleave", () => {
+        heroTitle.style.setProperty(
+            "--hero-shadow-x",
+            "5px"
+        );
 
+        heroTitle.style.setProperty(
+            "--hero-shadow-y",
+            "5px"
+        );
 
-    heroHeading.addEventListener(
-        "mouseleave",
-        () => {
-
-            heroTitle.style.setProperty(
-                "--hero-shadow-x",
-                "5px"
-            );
-
-            heroTitle.style.setProperty(
-                "--hero-shadow-y",
-                "5px"
-            );
-
-            heroTitle.style.setProperty(
-                "--hero-shadow-opacity",
-                "0.11"
-            );
-        }
-    );
+        heroTitle.style.setProperty(
+            "--hero-shadow-opacity",
+            "0.11"
+        );
+    });
 }
 
 
@@ -104,27 +88,17 @@ if (
 ========================================= */
 
 const stimulusButtons =
-    document.querySelectorAll(
-        ".stimulus-button"
-    );
+    document.querySelectorAll(".stimulus-button");
 
 const stimulusImage =
-    document.getElementById(
-        "shadow-stimulus"
-    );
+    document.getElementById("shadow-stimulus");
 
 const stimulusCaption =
-    document.getElementById(
-        "stimulus-caption-text"
-    );
+    document.getElementById("stimulus-caption-text");
 
 
 function changeStimulus(button) {
-
-    if (
-        !stimulusImage ||
-        !stimulusCaption
-    ) {
+    if (!stimulusImage || !stimulusCaption) {
         return;
     }
 
@@ -134,51 +108,24 @@ function changeStimulus(button) {
     const newCaption =
         button.dataset.caption;
 
+    stimulusButtons.forEach((item) => {
+        item.classList.remove("active");
+    });
 
-    stimulusButtons.forEach(
-        (item) => {
-            item.classList.remove(
-                "active"
-            );
-        }
-    );
-
-
-    button.classList.add(
-        "active"
-    );
-
-
-    stimulusImage.classList.add(
-        "changing"
-    );
-
+    button.classList.add("active");
+    stimulusImage.classList.add("changing");
 
     setTimeout(() => {
+        stimulusImage.src = newImage;
+        stimulusCaption.textContent = newCaption;
 
-        stimulusImage.src =
-            newImage;
-
-        stimulusCaption.textContent =
-            newCaption;
-
-
-        if (
-            stimulusImage.complete
-        ) {
-            stimulusImage.classList.remove(
-                "changing"
-            );
+        if (stimulusImage.complete) {
+            stimulusImage.classList.remove("changing");
         } else {
-
-            stimulusImage.onload =
-                () => {
-                    stimulusImage.classList.remove(
-                        "changing"
-                    );
-                };
+            stimulusImage.onload = () => {
+                stimulusImage.classList.remove("changing");
+            };
         }
-
     }, 200);
 }
 
@@ -188,115 +135,60 @@ function changeStimulus(button) {
 ========================================= */
 
 const stimulusEasterEgg =
-    document.getElementById(
-        "stimulus-easter-egg"
-    );
-
+    document.getElementById("stimulus-easter-egg");
 
 const viewedStimulusConditions =
     new Set(["wall"]);
-
 
 let stimulusEasterEggFound =
     false;
 
 
-function recordStimulusCondition(
-    button
-) {
-
-    if (
-        !button ||
-        stimulusEasterEggFound
-    ) {
+function recordStimulusCondition(button) {
+    if (!button || stimulusEasterEggFound) {
         return;
     }
 
-
     const condition =
         button.dataset.condition;
-
 
     if (!condition) {
         return;
     }
 
-
-    viewedStimulusConditions.add(
-        condition
-    );
-
+    viewedStimulusConditions.add(condition);
 
     if (
-        viewedStimulusConditions.has(
-            "wall"
-        ) &&
-        viewedStimulusConditions.has(
-            "overlap"
-        ) &&
-        viewedStimulusConditions.has(
-            "mask"
-        ) &&
+        viewedStimulusConditions.has("wall") &&
+        viewedStimulusConditions.has("overlap") &&
+        viewedStimulusConditions.has("mask") &&
         stimulusEasterEgg
     ) {
-
-        stimulusEasterEggFound =
-            true;
-
+        stimulusEasterEggFound = true;
 
         stimulusEasterEgg.setAttribute(
             "aria-hidden",
             "false"
         );
 
-
-        requestAnimationFrame(
-            () => {
-
-                stimulusEasterEgg.classList.add(
-                    "visible"
-                );
-
-            }
-        );
+        requestAnimationFrame(() => {
+            stimulusEasterEgg.classList.add("visible");
+        });
     }
 }
 
 
-stimulusButtons.forEach(
-    (button) => {
+stimulusButtons.forEach((button) => {
+    button.addEventListener("mouseenter", () => {
+        changeStimulus(button);
+        recordStimulusCondition(button);
+    });
 
-        button.addEventListener(
-            "mouseenter",
-            () => {
-
-                changeStimulus(
-                    button
-                );
-
-                recordStimulusCondition(
-                    button
-                );
-            }
-        );
-
-
-        button.addEventListener(
-            "click",
-            () => {
-
-                changeStimulus(
-                    button
-                );
-
-                recordStimulusCondition(
-                    button
-                );
-            }
-        );
-
-    }
-);
+    button.addEventListener("click", () => {
+        changeStimulus(button);
+        recordStimulusCondition(button);
+    });
+});
 
 
 /* =========================================
@@ -304,90 +196,59 @@ stimulusButtons.forEach(
 ========================================= */
 
 const derivativeIndividualTrigger =
-    document.getElementById(
-        "derivative-individual-trigger"
-    );
+    document.getElementById("derivative-individual-trigger");
 
 const derivativePopup =
-    document.getElementById(
-        "derivative-popup"
-    );
+    document.getElementById("derivative-popup");
 
 const derivativePopupButton =
-    document.getElementById(
-        "derivative-popup-button"
-    );
+    document.getElementById("derivative-popup-button");
 
 
 function openDerivativePopup() {
-
     if (!derivativePopup) {
         return;
     }
 
-
-    derivativePopup.classList.add(
-        "visible"
-    );
-
+    derivativePopup.classList.add("visible");
 
     derivativePopup.setAttribute(
         "aria-hidden",
         "false"
     );
 
-
     if (derivativePopupButton) {
-
         derivativePopupButton.focus();
-
     }
 }
 
 
 function closeDerivativePopup() {
-
     if (!derivativePopup) {
         return;
     }
 
-
-    derivativePopup.classList.remove(
-        "visible"
-    );
-
+    derivativePopup.classList.remove("visible");
 
     derivativePopup.setAttribute(
         "aria-hidden",
         "true"
     );
 
-
-    if (
-        derivativeIndividualTrigger
-    ) {
-
+    if (derivativeIndividualTrigger) {
         derivativeIndividualTrigger.focus();
-
     }
 }
 
 
-if (
-    derivativeIndividualTrigger
-) {
-
+if (derivativeIndividualTrigger) {
     derivativeIndividualTrigger.addEventListener(
         "click",
         openDerivativePopup
     );
 }
 
-
-if (
-    derivativePopupButton
-) {
-
+if (derivativePopupButton) {
     derivativePopupButton.addEventListener(
         "click",
         closeDerivativePopup
@@ -400,111 +261,73 @@ if (
 ========================================= */
 
 const aiDemoStart =
-    document.getElementById(
-        "ai-demo-start"
-    );
+    document.getElementById("ai-demo-start");
 
 const aiDemoStartTitle =
-    document.getElementById(
-        "ai-demo-start-title"
-    );
+    document.getElementById("ai-demo-start-title");
 
 const aiDemoStartDescription =
-    document.getElementById(
-        "ai-demo-start-description"
-    );
+    document.getElementById("ai-demo-start-description");
 
 const aiDemoStartArrow =
-    document.getElementById(
-        "ai-demo-start-arrow"
-    );
+    document.getElementById("ai-demo-start-arrow");
 
 const aiDemoAiRow =
-    document.getElementById(
-        "ai-demo-ai-row"
-    );
+    document.getElementById("ai-demo-ai-row");
 
 const aiDemoTyping =
-    document.getElementById(
-        "ai-demo-typing"
-    );
+    document.getElementById("ai-demo-typing");
 
 const aiDemoResponse =
-    document.getElementById(
-        "ai-demo-response"
-    );
+    document.getElementById("ai-demo-response");
 
 const aiDemoResult =
-    document.getElementById(
-        "ai-demo-result"
-    );
+    document.getElementById("ai-demo-result");
 
 const aiDemoCondition =
-    document.getElementById(
-        "ai-demo-condition"
-    );
+    document.getElementById("ai-demo-condition");
 
 const aiDemoSwitch =
-    document.getElementById(
-        "ai-demo-switch"
-    );
+    document.getElementById("ai-demo-switch");
 
 
 const aiDemoConditions = {
-
     support: {
-
         label:
             "Support the participant’s perspective",
 
         response:
             "That frustration makes sense. You had made plans together, so having them cancelled at the last minute could make it feel like your time and the commitment you made were not being taken seriously."
-
     },
 
     partner: {
-
         label:
             "Consider the partner’s perspective",
 
         response:
             "It makes sense that you were frustrated. At the same time, there may be more to your partner’s decision than you initially realized. What do you think might have made going out with their friends feel important to them that evening?"
-
     }
-
 };
 
 
-let currentAiCondition =
-    null;
-
-let aiDemoStarted =
-    false;
-
-let aiDemoTimeout =
-    null;
-
-let aiResultTimeout =
-    null;
+let currentAiCondition = null;
+let aiDemoStarted = false;
+let aiDemoTimeout = null;
+let aiResultTimeout = null;
 
 
 /* RANDOM ASSIGNMENT */
 
 function randomlyAssignAiCondition() {
-
     return Math.random() < 0.5
         ? "support"
         : "partner";
-
 }
 
 
 /* RUN ONE CONDITION */
 
-function showAiCondition(
-    condition
-) {
-
+function showAiCondition(condition) {
     if (
         !aiDemoTyping ||
         !aiDemoResponse ||
@@ -515,128 +338,68 @@ function showAiCondition(
         return;
     }
 
+    currentAiCondition = condition;
 
-    currentAiCondition =
-        condition;
-
-
-    clearTimeout(
-        aiDemoTimeout
-    );
-
-    clearTimeout(
-        aiResultTimeout
-    );
-
+    clearTimeout(aiDemoTimeout);
+    clearTimeout(aiResultTimeout);
 
     /*
       Make the AI row visible.
     */
 
-    aiDemoAiRow.classList.remove(
-        "ai-row-hidden"
-    );
-
+    aiDemoAiRow.classList.remove("ai-row-hidden");
 
     /*
-      Reset previous response/result.
+      Reset the previous response and result.
     */
 
-    aiDemoResponse.classList.remove(
-        "visible"
-    );
+    aiDemoResponse.classList.remove("visible");
+    aiDemoResult.classList.remove("visible");
 
-    aiDemoResult.classList.remove(
-        "visible"
-    );
-
-    aiDemoResponse.style.display =
-        "none";
-
-    aiDemoResult.style.display =
-        "none";
-
+    aiDemoResponse.style.display = "none";
+    aiDemoResult.style.display = "none";
 
     /*
       Start typing.
     */
 
-    aiDemoTyping.style.display =
-        "flex";
-
+    aiDemoTyping.style.display = "flex";
 
     /*
-      Wait five seconds, then show
-      the AI response.
+      Wait five seconds, then show the example response.
     */
 
-    aiDemoTimeout =
-        setTimeout(
-            () => {
+    aiDemoTimeout = setTimeout(() => {
+        const selectedCondition =
+            aiDemoConditions[currentAiCondition];
 
-                const selectedCondition =
-                    aiDemoConditions[
-                        currentAiCondition
-                    ];
+        aiDemoTyping.style.display = "none";
 
+        aiDemoResponse.textContent =
+            selectedCondition.response;
 
-                aiDemoTyping.style.display =
-                    "none";
+        aiDemoCondition.textContent =
+            selectedCondition.label;
 
+        aiDemoResponse.style.display = "block";
 
-                aiDemoResponse.textContent =
-                    selectedCondition.response;
+        requestAnimationFrame(() => {
+            aiDemoResponse.classList.add("visible");
+        });
 
+        /*
+          Reveal the condition shortly after the response.
+        */
 
-                aiDemoCondition.textContent =
-                    selectedCondition.label;
+        aiResultTimeout = setTimeout(() => {
+            aiDemoResult.style.display = "grid";
 
+            requestAnimationFrame(() => {
+                aiDemoResult.classList.add("visible");
+            });
+        }, 650);
 
-                aiDemoResponse.style.display =
-                    "block";
-
-
-                requestAnimationFrame(
-                    () => {
-
-                        aiDemoResponse.classList.add(
-                            "visible"
-                        );
-
-                    }
-                );
-
-
-                /*
-                  Reveal condition shortly
-                  after the AI response.
-                */
-
-                aiResultTimeout =
-                    setTimeout(
-                        () => {
-
-                            aiDemoResult.style.display =
-                                "grid";
-
-
-                            requestAnimationFrame(
-                                () => {
-
-                                    aiDemoResult.classList.add(
-                                        "visible"
-                                    );
-
-                                }
-                            );
-
-                        },
-                        650
-                    );
-
-            },
-            5000
-        );
+    }, 5000);
 }
 
 
@@ -645,71 +408,36 @@ function showAiCondition(
 ========================================= */
 
 function startAiDemo() {
-
-    if (
-        aiDemoStarted
-    ) {
+    if (aiDemoStarted) {
         return;
     }
 
-
-    aiDemoStarted =
-        true;
-
-
-    /*
-      Visually mark the call-to-action
-      as having been activated.
-    */
+    aiDemoStarted = true;
 
     if (aiDemoStart) {
-
-        aiDemoStart.classList.add(
-            "started"
-        );
-
-        aiDemoStart.disabled =
-            true;
-
+        aiDemoStart.classList.add("started");
+        aiDemoStart.disabled = true;
     }
 
-
-    if (
-        aiDemoStartTitle
-    ) {
-
+    if (aiDemoStartTitle) {
         aiDemoStartTitle.textContent =
-            "Experiment running...";
-
+            "An example conversation";
     }
 
-
-    if (
-        aiDemoStartDescription
-    ) {
-
+    if (aiDemoStartDescription) {
         aiDemoStartDescription.textContent =
-            "The AI is responding to the participant’s disagreement.";
-
+            "Compare how the chatbot responds in the two conditions.";
     }
 
-
-    if (
-        aiDemoStartArrow
-    ) {
-
+    if (aiDemoStartArrow) {
         aiDemoStartArrow.setAttribute(
             "aria-hidden",
             "true"
         );
-
     }
 
-
     /*
-      Randomly assign the visitor to
-      one of the two experimental
-      conditions and begin the demo.
+      Randomly choose which example to show first.
     */
 
     showAiCondition(
@@ -718,15 +446,11 @@ function startAiDemo() {
 }
 
 
-if (
-    aiDemoStart
-) {
-
+if (aiDemoStart) {
     aiDemoStart.addEventListener(
         "click",
         startAiDemo
     );
-
 }
 
 
@@ -734,28 +458,15 @@ if (
    TRY OTHER CONDITION
 ========================================= */
 
-if (
-    aiDemoSwitch
-) {
+if (aiDemoSwitch) {
+    aiDemoSwitch.addEventListener("click", () => {
+        const otherCondition =
+            currentAiCondition === "support"
+                ? "partner"
+                : "support";
 
-    aiDemoSwitch.addEventListener(
-        "click",
-        () => {
-
-            const otherCondition =
-                currentAiCondition ===
-                "support"
-                    ? "partner"
-                    : "support";
-
-
-            showAiCondition(
-                otherCondition
-            );
-
-        }
-    );
-
+        showAiCondition(otherCondition);
+    });
 }
 
 
@@ -764,37 +475,24 @@ if (
 ========================================= */
 
 const fakeChatInput =
-    document.getElementById(
-        "fake-chat-input"
-    );
+    document.getElementById("fake-chat-input");
 
 const fakeChatSend =
-    document.getElementById(
-        "fake-chat-send"
-    );
+    document.getElementById("fake-chat-send");
 
 const fakeChatPopup =
-    document.getElementById(
-        "fake-chat-popup"
-    );
+    document.getElementById("fake-chat-popup");
 
 const fakeChatPopupButton =
-    document.getElementById(
-        "fake-chat-popup-button"
-    );
+    document.getElementById("fake-chat-popup-button");
 
 
 function openFakeChatPopup() {
-
     if (!fakeChatPopup) {
         return;
     }
 
-
-    fakeChatPopup.classList.add(
-        "visible"
-    );
-
+    fakeChatPopup.classList.add("visible");
 
     fakeChatPopup.setAttribute(
         "aria-hidden",
@@ -804,16 +502,11 @@ function openFakeChatPopup() {
 
 
 function closeFakeChatPopup() {
-
     if (!fakeChatPopup) {
         return;
     }
 
-
-    fakeChatPopup.classList.remove(
-        "visible"
-    );
-
+    fakeChatPopup.classList.remove("visible");
 
     fakeChatPopup.setAttribute(
         "aria-hidden",
@@ -823,32 +516,24 @@ function closeFakeChatPopup() {
 
 
 if (fakeChatInput) {
-
     fakeChatInput.addEventListener(
         "click",
         openFakeChatPopup
     );
-
 }
 
-
 if (fakeChatSend) {
-
     fakeChatSend.addEventListener(
         "click",
         openFakeChatPopup
     );
-
 }
 
-
 if (fakeChatPopupButton) {
-
     fakeChatPopupButton.addEventListener(
         "click",
         closeFakeChatPopup
     );
-
 }
 
 
@@ -857,49 +542,25 @@ if (fakeChatPopupButton) {
 ========================================= */
 
 const revealElements =
-    document.querySelectorAll(
-        ".reveal"
-    );
+    document.querySelectorAll(".reveal");
 
+const revealObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
 
-const revealObserver =
-    new IntersectionObserver(
-        (entries) => {
-
-            entries.forEach(
-                (entry) => {
-
-                    if (
-                        entry.isIntersecting
-                    ) {
-
-                        entry.target.classList.add(
-                            "visible"
-                        );
-
-
-                        revealObserver.unobserve(
-                            entry.target
-                        );
-
-                    }
-
-                }
-            );
-
-        },
-        {
-            threshold: 0.12
-        }
-    );
-
-
-revealElements.forEach(
-    (element) => {
-
-        revealObserver.observe(
-            element
-        );
-
+                revealObserver.unobserve(
+                    entry.target
+                );
+            }
+        });
+    },
+    {
+        threshold: 0.12
     }
 );
+
+revealElements.forEach((element) => {
+    revealObserver.observe(element);
+});

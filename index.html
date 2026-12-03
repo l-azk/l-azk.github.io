@@ -4,98 +4,70 @@ title:
 ---
 
 <section id="about" class="about-hero">
-
     <div class="about-hero-inner">
 
         <div class="about-hero-heading">
-
             <p class="section-number">00</p>
 
             <h1 class="about-hero-title" id="interactive-hero-title">
-
                 <span class="hero-title-shadow" aria-hidden="true">
-                    I study visual cognition and human–AI interaction.
+                    I study visual perception and human–AI interaction.
                 </span>
 
                 <span class="hero-title-text">
-                    I study visual cognition and human–AI interaction.
+                    I study visual perception and human–AI interaction.
                 </span>
-
             </h1>
-
         </div>
-
 
         <div class="about-hero-profile">
 
             <div class="about-hero-photo">
-
-                <img
-                    src="{{ '/assets/images/albert-li.png' | relative_url }}"
-                    alt="Albert Z.K. Li"
-                >
-
+                <img src="{{ '/assets/images/albert-li.png' | relative_url }}" alt="Albert Z.K. Li">
             </div>
 
-
             <div class="about-hero-copy">
-
                 <p>
-                    I’m a fourth-year Psychology student at the University of British Columbia.
+                    I’m Albert, a fourth-year Psychology student at the University
+                    of British Columbia.
                 </p>
 
                 <p>
-                    I’m interested in how the mind organizes what we see, and in what happens
-                    when AI becomes part of how we think, communicate, and make decisions.
+                    I’m interested in how we perceive and interpret the world.
+                    Much of my research asks how the visual system links shadows
+                    to the objects that cast them. More recently, I’ve been
+                    comparing how humans and computer vision models use shadows
+                    to understand a scene.
                 </p>
 
                 <p>
-                    More broadly, I’m drawn to questions about how people make sense of
-                    information and how the tools we use can shape that process. My work
-                    approaches these questions from both visual cognition and human–AI
-                    interaction.
+                    I also study how conversations with AI affect people’s
+                    relationships. Beyond my current projects, I’m curious about
+                    how digital media and AI shape our attention, emotions, and
+                    social connection.
                 </p>
 
                 <p class="about-personal">
-                    Beyond research, I spend much of my time training for
-                    <a
-                        class="personal-link"
-                        href="{{ '/assets/images/t100sprint2026.jpg' | relative_url }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >triathlons</a>,
-                    <a
-                        class="personal-link"
-                        href="{{ '/assets/images/expressorockroll.mp4' | relative_url }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >mountain biking</a>, and
-                    <a
-                        class="personal-link"
-                        href="{{ '/assets/images/redbullhomerun2024.jpg' | relative_url }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >snowboarding</a>.
+                    Outside research, I enjoy training for
+                    <a class="personal-link" href="{{ '/assets/images/t100sprint2026.jpg' | relative_url }}"
+                        target="_blank" rel="noopener noreferrer">triathlons</a>,
+                    <a class="personal-link" href="{{ '/assets/images/expressorockroll.mp4' | relative_url }}"
+                        target="_blank" rel="noopener noreferrer">mountain biking</a>, and
+                    <a class="personal-link" href="{{ '/assets/images/redbullhomerun2024.jpg' | relative_url }}"
+                        target="_blank" rel="noopener noreferrer">snowboarding</a>.
                 </p>
-
             </div>
 
         </div>
-
     </div>
-
 </section>
-
 
 
 <section id="research" class="section">
 
     <div class="section-heading reveal">
-
         <p class="section-number">01</p>
-
         <h2>Selected Research</h2>
-
     </div>
 
 
@@ -106,28 +78,144 @@ title:
     <article class="project shadow-project reveal">
 
         <div class="project-header">
-
-            <h3>Shadows & Objecthood</h3>
+            <h3>Shadows &amp; Objecthood</h3>
 
             <div class="project-meta-simple">
-
-                <p>Perception & Cognition Lab · UBC</p>
-
+                <p>Perception &amp; Cognition Lab · UBC</p>
                 <p>July 2025–present</p>
+            </div>
+        </div>
 
+        <div class="shadow-project-question">
+            <p class="project-question">
+                Does the visual system link a shadow to the object that casts it?
+            </p>
+        </div>
+
+        <div class="shadow-project-main">
+
+            <div class="shadow-project-copy">
+                <div class="project-body">
+
+                    <p>
+                        Shadows are weird! They can stretch, change shape, and
+                        fall on surfaces far from the objects that cast them.
+                        Much of the research I first read asked how shadows help
+                        us recognize objects. I wanted to know whether the visual
+                        system also represents the relationship between a shadow
+                        and its casting object.
+                    </p>
+
+                    <p>
+                        Working with Dr. Joan Ongchoco, I began testing this by
+                        measuring how easily attention moves between objects,
+                        shadows, and surrounding surfaces. Our experiments suggest
+                        that the visual system links shadows to their casting
+                        objects, even when a shadow is projected onto a wall.
+                        We call these shadows
+                        <button class="derivative-individual-trigger" id="derivative-individual-trigger" type="button"
+                            aria-label="Derivative individuals">
+                            <span class="derivative-individual-shadow" aria-hidden="true">
+                                derivative individuals
+                            </span>
+
+                            <em>derivative individuals</em>
+                        </button>: distinct from their casting objects, but
+                        bound together with them in visual processing.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="stimulus-stage">
+                <img id="shadow-stimulus" src="{{ '/assets/images/LeftRotatedCylinderOSC.png' | relative_url }}"
+                    alt="Experimental stimulus from the shadows and objecthood project.">
+
+                <div class="stimulus-caption">
+                    <span id="stimulus-caption-text">
+                        Shadow projected on wall
+                    </span>
+
+                    <span>
+                        Experimental stimulus
+                    </span>
+                </div>
             </div>
 
         </div>
 
+        <div class="stimulus-selector">
 
-        <div class="shadow-project-question">
+            <button class="stimulus-button active" data-condition="wall"
+                data-image="{{ '/assets/images/LeftRotatedCylinderOSC.png' | relative_url }}"
+                data-caption="Shadow projected on wall">
+                <span>01</span>
+                Shadow Projected on Wall
+            </button>
 
-            <p class="project-question">
-                What is the relationship between shadows and their objects in visual processing?
-            </p>
+            <button class="stimulus-button" data-condition="overlap"
+                data-image="{{ '/assets/images/LeftCylinderSOS.png' | relative_url }}"
+                data-caption="Two overlapping shadows">
+                <span>02</span>
+                Two Overlapping Shadows
+            </button>
+
+            <button class="stimulus-button" data-condition="mask"
+                data-image="{{ '/assets/images/LeftCylinderMO.png' | relative_url }}" data-caption="Mask control">
+                <span>03</span>
+                Mask Control
+            </button>
 
         </div>
 
+        <div class="stimulus-easter-egg" id="stimulus-easter-egg" aria-hidden="true">
+            <p class="stimulus-easter-egg-text">
+                <strong>You looked at every condition.</strong>
+                <em>Maybe now you're thinking about shadows too...</em>
+            </p>
+        </div>
+
+    </article>
+
+
+    <!-- =========================
+         DERIVATIVE INDIVIDUAL POPUP
+    ========================== -->
+
+    <div class="derivative-popup" id="derivative-popup" aria-hidden="true">
+        <div class="derivative-popup-card" role="dialog" aria-modal="true" aria-labelledby="derivative-popup-title">
+            <p class="derivative-popup-title" id="derivative-popup-title">
+                You found the derivative individual...
+            </p>
+
+            <button class="derivative-popup-button" id="derivative-popup-button" type="button">
+                I see.
+            </button>
+        </div>
+    </div>
+
+
+    <!-- =========================
+     HUMAN & COMPUTER VISION
+========================== -->
+
+    <article class="project vision-project reveal">
+
+        <div class="project-header">
+
+            <h3>Human &amp; Computer Vision</h3>
+
+            <div class="project-meta-simple">
+                <p>Perception &amp; Cognition Lab · UBC</p>
+            </div>
+
+        </div>
+
+        <div class="shadow-project-question">
+            <p class="project-question">
+                How many objects are there if you can only see their shadows?
+            </p>
+        </div>
 
         <div class="shadow-project-main">
 
@@ -136,156 +224,53 @@ title:
                 <div class="project-body">
 
                     <p>
-                        Shadows are weird! They carry useful information about the objects that cast
-                        them, but they can change shape, stretch across different surfaces, and even
-                        become physically separated from their objects. This raises a basic question:
-                        does the visual system bind a shadow to the object that casts it?
+                        With several light sources, one object can cast several
+                        shadows. So counting shadows won’t necessarily tell you
+                        how many objects are in a scene. Take a look at the image
+                        and try it yourself!
                     </p>
 
                     <p>
-                        To test this, we measure how easily attention moves between objects, shadows,
-                        and surrounding surfaces. Across experiments, we find that attention moves
-                        between a shadow and its casting object as if the usual boundary between
-                        separate objects is absent, even when the shadow is distorted or physically
-                        separated from its object. We suggest that shadows may therefore be
-                        <button
-                            class="derivative-individual-trigger"
-                            id="derivative-individual-trigger"
-                            type="button"
-                            aria-label="Derivative individuals"
-                        >
-                            <span
-                                class="derivative-individual-shadow"
-                                aria-hidden="true"
-                            >
-                                derivative individuals
-                            </span>
+                        In an extension of my shadow research, I’m comparing how
+                        accurately humans and computer vision models can infer
+                        the number of objects from their cast shadows. I became
+                        interested in these comparisons at York University’s
+                        Centre for Vision Research summer school.
+                    </p>
 
-                            <em>derivative individuals</em>
-                        </button>: distinct from their casting objects, but
-                        nevertheless bound together with them in visual processing.
+                    <p>
+                        Our results so far suggest that people are quite accurate
+                        at this task, while the computer vision models we’ve tested
+                        struggle. Could understanding how people solve this task
+                        help us design better AI?
                     </p>
 
                 </div>
 
             </div>
 
+            <figure class="vision-stimulus">
 
-            <div class="stimulus-stage">
+                <img src="{{ '/assets/images/shadow-counting-stimulus.png' | relative_url }}"
+                    alt="Experimental scene showing multiple shadows on grass." loading="lazy" decoding="async">
 
-                <img
-                    id="shadow-stimulus"
-                    src="{{ '/assets/images/LeftRotatedCylinderOSC.png' | relative_url }}"
-                    alt="Experimental stimulus from the shadows and objecthood project."
-                >
+                <figcaption class="stimulus-caption">
 
-                <div class="stimulus-caption">
-
-                    <span id="stimulus-caption-text">
-                        Shadow projected on wall
+                    <span>
+                        How many objects cast these shadows?
                     </span>
 
                     <span>
                         Experimental stimulus
                     </span>
 
-                </div>
+                </figcaption>
 
-            </div>
-
-        </div>
-
-
-        <div class="stimulus-selector">
-
-            <button
-                class="stimulus-button active"
-                data-condition="wall"
-                data-image="{{ '/assets/images/LeftRotatedCylinderOSC.png' | relative_url }}"
-                data-caption="Shadow projected on wall"
-            >
-                <span>01</span>
-                Shadow Projected on Wall
-            </button>
-
-
-            <button
-                class="stimulus-button"
-                data-condition="overlap"
-                data-image="{{ '/assets/images/LeftCylinderSOS.png' | relative_url }}"
-                data-caption="Two overlapping shadows"
-            >
-                <span>02</span>
-                Two Overlapping Shadows
-            </button>
-
-
-            <button
-                class="stimulus-button"
-                data-condition="mask"
-                data-image="{{ '/assets/images/LeftCylinderMO.png' | relative_url }}"
-                data-caption="Mask control"
-            >
-                <span>03</span>
-                Mask Control
-            </button>
-
-        </div>
-
-
-        <div
-            class="stimulus-easter-egg"
-            id="stimulus-easter-egg"
-            aria-hidden="true"
-        >
-
-            <p class="stimulus-easter-egg-text">
-                <strong>You looked at every condition.</strong>
-                <em>Maybe now you're thinking about shadows too...</em>
-            </p>
+            </figure>
 
         </div>
 
     </article>
-
-
-
-    <!-- =========================
-         DERIVATIVE INDIVIDUAL POPUP
-    ========================== -->
-
-    <div
-        class="derivative-popup"
-        id="derivative-popup"
-        aria-hidden="true"
-    >
-
-        <div
-            class="derivative-popup-card"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="derivative-popup-title"
-        >
-
-            <p
-                class="derivative-popup-title"
-                id="derivative-popup-title"
-            >
-                You found the derivative individual...
-            </p>
-
-            <button
-                class="derivative-popup-button"
-                id="derivative-popup-button"
-                type="button"
-            >
-                I see.
-            </button>
-
-        </div>
-
-    </div>
-
 
 
     <!-- =========================
@@ -295,56 +280,50 @@ title:
     <article class="project text-project reveal">
 
         <div class="project-header">
-
-            <h3>AI & Romantic Relationships</h3>
+            <h3>AI &amp; Romantic Relationships</h3>
 
             <div class="project-meta-simple">
-
-                <p>Social Cognition & Emotion Lab · UBC</p>
-
+                <p>Social Cognition &amp; Emotion Lab · UBC</p>
                 <p>August 2026–present</p>
-
             </div>
-
         </div>
-
 
         <div class="text-project-main">
 
             <div class="text-project-question">
-
                 <p class="project-question">
-                    What happens when you chat with AI about a disagreement with your partner?
+                    Can talking to AI change how you feel about a disagreement
+                    with your partner?
                 </p>
-
             </div>
 
-
             <div class="text-project-body project-body">
-
                 <p>
-                    People increasingly turn to AI not only for information, but also for
-                    advice about situations involving other people. This raises a different
-                    question from whether an AI response is simply accurate or useful:
-                    can the perspective an AI provides change how we understand someone
-                    close to us?
+                    When you’re upset with someone, it can feel good to hear
+                    that you’re right. AI chatbots can offer that reassurance.
+                    But could a conversation that helps you see the other person’s
+                    perspective be more helpful in working through the disagreement?
                 </p>
 
                 <p>
-                    In this project, participants describe a disagreement with their romantic
-                    partner and then discuss that disagreement with an AI chatbot. We compare
-                    conversations in which the chatbot supports the participant’s perspective
-                    with those in which it encourages them to consider their partner’s perspective.
-                    The broader goal is to understand which type of AI response is more helpful
-                    when people turn to AI to navigate interpersonal conflict.
+                    Working with Dr. Elizabeth Dunn,
+                    I study what happens when people discuss a disagreement
+                    with an AI chatbot. The chatbot either affirms their position
+                    or encourages them to consider their partner’s perspective.
+                    We examine how these conversations affect people’s feelings
+                    about the disagreement and their partner.
                 </p>
 
+                <p>
+                    In our current follow-up study, we’re asking whether those
+                    effects carry into a conversation between the partners
+                    themselves.
+                </p>
             </div>
 
         </div>
 
     </article>
-
 
 
     <!-- =========================
@@ -353,53 +332,32 @@ title:
 
     <div class="ai-demo reveal" id="ai-demo">
 
-        <button
-            class="ai-demo-start"
-            id="ai-demo-start"
-            type="button"
-        >
-
+        <button class="ai-demo-start" id="ai-demo-start" type="button">
             <span class="ai-demo-start-copy">
-
-                <span
-                    class="ai-demo-start-title"
-                    id="ai-demo-start-title"
-                >
-                    Try the experiment!
+                <span class="ai-demo-start-title" id="ai-demo-start-title">
+                    See an example conversation
                 </span>
 
-                <span
-                    class="ai-demo-start-description"
-                    id="ai-demo-start-description"
-                >
-                    Click to see one version of the AI interaction used in this research.
+                <span class="ai-demo-start-description" id="ai-demo-start-description">
+                    See how the chatbot might respond to a disagreement,
+                    then compare the two conditions.
                 </span>
-
             </span>
 
-            <span
-                class="ai-demo-start-arrow"
-                id="ai-demo-start-arrow"
-                aria-hidden="true"
-            >
+            <span class="ai-demo-start-arrow" id="ai-demo-start-arrow" aria-hidden="true">
                 →
             </span>
-
         </button>
-
 
         <div class="ai-chat">
 
             <div class="ai-chat-topbar">
-
                 <div class="ai-chat-identity">
-
                     <div class="ai-chat-avatar" aria-hidden="true">
                         AI
                     </div>
 
                     <div>
-
                         <p class="ai-chat-name">
                             AI chatbot
                         </p>
@@ -407,107 +365,54 @@ title:
                         <p class="ai-chat-status">
                             Online
                         </p>
-
                     </div>
-
                 </div>
-
             </div>
-
 
             <div class="ai-chat-body">
 
                 <div class="chat-row participant-row">
-
                     <div class="chat-bubble participant-bubble">
-
                         <p>
-                            My partner and I had plans for dinner, but they cancelled
-                            at the last minute to go out with their friends. I was
-                            pretty frustrated.
+                            My partner and I had plans for dinner, but they
+                            cancelled at the last minute to go out with their
+                            friends. I was pretty frustrated.
                         </p>
-
                     </div>
-
                 </div>
 
-
-                <div
-                    class="chat-row ai-row ai-row-hidden"
-                    id="ai-demo-ai-row"
-                >
-
-                    <div
-                        class="chat-avatar-small"
-                        aria-hidden="true"
-                    >
+                <div class="chat-row ai-row ai-row-hidden" id="ai-demo-ai-row">
+                    <div class="chat-avatar-small" aria-hidden="true">
                         AI
                     </div>
 
-
                     <div class="chat-bubble ai-bubble">
-
-                        <div
-                            class="typing-indicator"
-                            id="ai-demo-typing"
-                            aria-label="AI is typing"
-                        >
+                        <div class="typing-indicator" id="ai-demo-typing" aria-label="AI is typing">
                             <span></span>
                             <span></span>
                             <span></span>
                         </div>
 
-                        <p
-                            class="ai-response"
-                            id="ai-demo-response"
-                        ></p>
-
+                        <p class="ai-response" id="ai-demo-response"></p>
                     </div>
-
                 </div>
 
             </div>
 
-
             <div class="ai-chat-input">
-
-                <button
-                    class="ai-chat-input-placeholder"
-                    id="fake-chat-input"
-                    type="button"
-                >
+                <button class="ai-chat-input-placeholder" id="fake-chat-input" type="button">
                     Message AI...
                 </button>
 
-                <button
-                    class="ai-chat-send"
-                    id="fake-chat-send"
-                    type="button"
-                    aria-label="Send message"
-                >
+                <button class="ai-chat-send" id="fake-chat-send" type="button" aria-label="Send message">
                     ↑
                 </button>
-
             </div>
 
-
-            <div
-                class="fake-chat-popup"
-                id="fake-chat-popup"
-                aria-hidden="true"
-            >
-
-                <div
-                    class="fake-chat-popup-card"
-                    role="dialog"
-                    aria-modal="true"
-                    aria-labelledby="fake-chat-popup-title"
-                >
-
-                    <p
-                        class="fake-chat-popup-title"
-                        id="fake-chat-popup-title"
-                    >
+            <div class="fake-chat-popup" id="fake-chat-popup" aria-hidden="true">
+                <div class="fake-chat-popup-card" role="dialog" aria-modal="true"
+                    aria-labelledby="fake-chat-popup-title">
+                    <p class="fake-chat-popup-title" id="fake-chat-popup-title">
                         Sorry, this isn't a real chatbox!
                     </p>
 
@@ -515,54 +420,34 @@ title:
                         I don't have the funds for that.
                     </p>
 
-                    <button
-                        class="fake-chat-popup-button"
-                        id="fake-chat-popup-button"
-                        type="button"
-                    >
-                        Fair enough
+                    <button class="fake-chat-popup-button" id="fake-chat-popup-button" type="button">
+                        OK
                     </button>
-
                 </div>
-
             </div>
 
         </div>
 
-
-        <div
-            class="ai-demo-result"
-            id="ai-demo-result"
-        >
-
+        <div class="ai-demo-result" id="ai-demo-result">
             <p class="ai-demo-result-label">
                 You were randomly shown
             </p>
 
-            <p
-                class="ai-demo-condition"
-                id="ai-demo-condition"
-            ></p>
+            <p class="ai-demo-condition" id="ai-demo-condition"></p>
 
             <p class="ai-demo-explanation">
-                In the study, participants are randomly assigned to interact
-                with an AI that either supports their own perspective or
-                encourages them to consider their partner’s perspective.
+                In our study, participants discuss their own disagreement
+                with a chatbot that either affirms their position or encourages
+                them to consider their partner’s perspective.
             </p>
 
-            <button
-                class="ai-demo-switch"
-                id="ai-demo-switch"
-                type="button"
-            >
+            <button class="ai-demo-switch" id="ai-demo-switch" type="button">
                 Try the other condition
                 <span aria-hidden="true">→</span>
             </button>
-
         </div>
 
     </div>
-
 
 
     <!-- =========================
@@ -572,55 +457,43 @@ title:
     <article class="project text-project reveal">
 
         <div class="project-header">
-
-            <h3>AI & Apologies</h3>
+            <h3>AI &amp; Apologies</h3>
 
             <div class="project-meta-simple">
-
-                <p>Social Cognition & Emotion Lab · UBC</p>
-
+                <p>Social Cognition &amp; Emotion Lab · UBC</p>
                 <p>August 2026–present</p>
-
             </div>
-
         </div>
-
 
         <div class="text-project-main">
 
             <div class="text-project-question">
-
                 <p class="project-question">
-                    If AI writes the better apology, would you actually use it?
+                    If AI writes a better apology, would you use it?
                 </p>
-
             </div>
 
-
             <div class="text-project-body project-body">
-
                 <p>
-                    Generative AI can produce polished interpersonal messages almost instantly.
-                    But an apology is not judged only by how well it is written. Its value may
-                    also depend on whether it reflects the apologizer’s own thoughts, effort,
-                    and intentions.
+                    An AI-written apology might say exactly what you wanted
+                    to say, and say it better. But would you feel comfortable
+                    sending it?
                 </p>
 
                 <p>
-                    In this project, I study the tension between quality and authorship. When
-                    people compare an apology they wrote themselves with one generated by AI,
-                    what determines which message they are willing to send? This provides a way
-                    to examine how AI changes judgments of authenticity: an AI can produce a
-                    polished, well-worded apology, but that same apology may feel less sincere
-                    because it was not written by the person sending it.
+                    In this project, we ask people to write an apology and
+                    compare it with one generated by AI. We’re interested
+                    in how they evaluate the two messages and which one they
+                    would choose to send. Does preferring how an apology is
+                    written mean you’re willing to use it? Or does writing
+                    it yourself matter, even when you think the AI did a
+                    better job?
                 </p>
-
             </div>
 
         </div>
 
     </article>
-
 
 
     <!-- =========================
@@ -630,48 +503,32 @@ title:
     <article class="project text-project reveal">
 
         <div class="project-header">
-
             <h3>Seeing Correlation</h3>
 
             <div class="project-meta-simple">
-
                 <p>Visual Cognition Lab · UBC</p>
-
                 <p>March 2025–present</p>
-
             </div>
-
         </div>
-
 
         <div class="text-project-main">
 
             <div class="text-project-question">
-
                 <p class="project-question">
-                    How do we perceive correlation?
+                    Does changing the dots change the correlation we see?
                 </p>
-
             </div>
 
-
             <div class="text-project-body project-body">
-
                 <p>
-                    A scatterplot can represent the same statistical relationship while looking
-                    very different depending on how its individual points are rendered. We
-                    examine whether changing low-level visual properties, such as the size,
-                    shape, and colour of the dots, changes how people perceive
-                    correlation.
+                    Two scatterplots can show the same correlation but look
+                    vastly different. Does changing the size, colour, brightness,
+                    or shape of the dots affect how we judge that relationship?
                 </p>
 
                 <p>
-                    Our findings so far suggest that perceived correlation is remarkably robust
-                    to these changes. Despite differences in the appearance of individual
-                    elements, observers recover similar estimates of the higher-order
-                    relationship between them. This suggests that the visual system can extract
-                    abstract statistical structure while remaining relatively insensitive to
-                    variation in the features that make up the display.
+                    Working with Dr. Ronald Rensink, I study how these visual
+                    properties affect people’s perception of correlation.
                 </p>
 
             </div>
@@ -683,17 +540,12 @@ title:
 </section>
 
 
-
 <section id="presentations" class="section">
 
     <div class="section-heading reveal">
-
         <p class="section-number">02</p>
-
         <h2>Presentations</h2>
-
     </div>
-
 
     <div class="presentation-list reveal">
 
@@ -701,55 +553,45 @@ title:
             Selected work
         </p>
 
-
         <article class="presentation-item">
-
             <p class="presentation-year">
                 2026
             </p>
 
             <div>
-
                 <p class="presentation-title">
-                    When two become one: A “same-object advantage” that spans across shadows
-                    and their casting objects.
+                    When two become one: A “same-object advantage” that spans
+                    across shadows and their casting objects.
                 </p>
 
                 <p class="presentation-details">
-                    Albert Z.K. Li, Dominic Alford-Duguid, & Joan D.K. Ongchoco
+                    Albert Z.K. Li, Dominic Alford-Duguid, &amp; Joan D.K. Ongchoco
                 </p>
 
                 <p class="presentation-venue">
-                    Talk · Vision Sciences Society
+                    Vision Sciences Society · Talk (12 min) + Q&amp;A (8 min)
                 </p>
-
             </div>
-
         </article>
 
-
         <article class="presentation-item">
-
             <p class="presentation-year">
                 2026
             </p>
 
             <div>
-
                 <p class="presentation-title">
                     Shadows as derivative individuals.
                 </p>
 
                 <p class="presentation-details">
-                    Albert Z.K. Li, Dominic Alford-Duguid, & Joan D.K. Ongchoco
+                    Albert Z.K. Li, Dominic Alford-Duguid, &amp; Joan D.K. Ongchoco
                 </p>
 
                 <p class="presentation-venue">
-                    Talk · Society for Philosophy and Psychology
+                    Society for Philosophy and Psychology · Talk (20 min) + Q&amp;A (10 min)
                 </p>
-
             </div>
-
         </article>
 
     </div>

@@ -2321,3 +2321,19 @@ button.ai-chat-send:hover {
         flex-direction: column;
     }
 }
+
+/* =========================
+   HUMAN & COMPUTER VISION
+========================= */
+
+.vision-stimulus {
+    min-width: 0;
+    margin: 0;
+}
+
+.vision-stimulus img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
