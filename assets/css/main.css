@@ -2340,7 +2340,295 @@ button.ai-chat-send:hover {
 
 @media (min-width: 951px) {
     .about-hero-title {
-        font-size: clamp(2rem, 3.5vw, 3.4rem);
+        font-size: clamp(2rem, 4.2vw, 4.1rem);
         white-space: nowrap;
     }
+}
+
+/* Stack the relationship project's question and text. */
+.relationship-project .text-project-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-small);
+}
+
+.relationship-project .text-project-body {
+    max-width: none;
+}
+
+/* Remove section numbers and their reserved gutter. */
+:root {
+    --content-inset: 0px;
+}
+
+.section-number {
+    display: none;
+}
+
+.about-hero-heading,
+.section-heading {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Let presentations use the full section width. */
+.presentation-list {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+}
+
+.presentation-title {
+    max-width: none;
+}
+
+.presentation-item {
+    grid-template-columns: 100px minmax(0, 1fr);
+}
+
+.presentation-item > div {
+    min-width: 0;
+}
+
+/* Let the hero content fill its available columns. */
+.about-hero-title,
+.about-hero-copy {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+.about-hero-profile > * {
+    min-width: 0;
+}
+
+/* Preserve the stacked presentation layout on mobile. */
+@media (max-width: 760px) {
+    .presentation-item {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* =========================
+   CORRELATION PROJECT
+========================= */
+
+.correlation-project .text-project-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-small);
+}
+
+.correlation-project .text-project-body {
+    max-width: none;
+}
+
+/* Two plots with "vs." between them. */
+.scatterplot-comparison {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: clamp(0.75rem, 3vw, 2.5rem);
+
+    width: 100%;
+    min-width: 0;
+}
+
+.scatterplot-comparison img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+    min-width: 0;
+}
+
+.scatterplot-versus {
+    color: var(--muted);
+
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-style: italic;
+
+    text-align: center;
+}
+
+/* Leave room around the images for the fade. */
+.scatterplot-comparison {
+    padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* Blend the white image backgrounds into the page. */
+.scatterplot-comparison img {
+    box-shadow:
+        0 0 0 10px #ffffff,
+        0 0 20px 18px #ffffff,
+        0 0 50px 28px #ffffff;
+}
+
+/* =========================
+   SEND-TO-START CHAT DEMO
+========================= */
+
+.ai-demo-instructions {
+    margin: 0 0 0.9rem;
+
+    color: var(--muted);
+    font-size: var(--body-size);
+    line-height: 1.45;
+}
+
+/* Keep the conversation hidden until the message is sent. */
+#ai-demo .ai-chat-body[hidden],
+#ai-demo .chat-row[hidden] {
+    display: none;
+}
+
+#ai-demo .ai-chat-input {
+    align-items: flex-end;
+}
+
+.ai-chat-draft {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 5rem;
+
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+
+    background: #ffffff;
+    color: var(--text);
+
+    border: 1px solid var(--line);
+    border-radius: 16px;
+
+    font: inherit;
+    line-height: 1.45;
+
+    resize: none;
+}
+
+/* Reduce the input's height after sending. */
+.ai-chat-draft.is-sent {
+    min-height: 38px;
+    padding: 0.5rem 0.9rem;
+}
+
+.ai-chat-draft:focus-visible,
+.ai-chat-send:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+#ai-demo .ai-chat-send:disabled,
+#ai-demo .ai-chat-send:disabled:hover {
+    opacity: 0.35;
+    cursor: default;
+    transform: none;
+}
+
+/* =========================
+   SEND-TO-START CHAT DEMO
+========================= */
+
+.ai-demo-instructions {
+    margin: 0 0 0.9rem;
+
+    color: var(--muted);
+    font-size: var(--body-size);
+    line-height: 1.45;
+}
+
+/* Keep the conversation hidden until the message is sent. */
+#ai-demo .ai-chat-body[hidden],
+#ai-demo .chat-row[hidden] {
+    display: none;
+}
+
+#ai-demo .ai-chat-input {
+    align-items: flex-end;
+}
+
+.ai-chat-draft {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 5rem;
+
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+
+    background: #ffffff;
+    color: var(--text);
+
+    border: 1px solid var(--line);
+    border-radius: 16px;
+
+    font: inherit;
+    line-height: 1.45;
+
+    resize: none;
+}
+
+/* Reduce the input's height after sending. */
+.ai-chat-draft.is-sent {
+    min-height: 38px;
+    padding: 0.5rem 0.9rem;
+}
+
+.ai-chat-draft:focus-visible,
+.ai-chat-send:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+#ai-demo .ai-chat-send:disabled,
+#ai-demo .ai-chat-send:disabled:hover {
+    opacity: 0.35;
+    cursor: default;
+    transform: none;
+}
+
+/* Position messages near the bottom of the chat window. */
+#ai-demo-chat-body {
+    justify-content: flex-end;
+}
+
+/* Three-dot bubble on the participant's side. */
+#ai-demo .participant-typing {
+    min-width: 64px;
+}
+
+#ai-demo .participant-typing .typing-indicator span {
+    background: #ffffff;
+}
+
+#ai-demo .ai-demo-instructions {
+    margin: 0 0 1rem;
+    padding: 1.1rem 1.4rem;
+
+    background: rgba(255, 255, 255, 0.35);
+
+    border: 1px solid var(--line);
+    border-radius: 16px;
+
+    color: var(--text);
+
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+}
+
+.apology-project .text-project-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-small);
+}
+
+.apology-project .text-project-body {
+    max-width: none;
 }

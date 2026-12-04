@@ -260,17 +260,29 @@ if (derivativePopupButton) {
    COUPLE CONFLICT AI DEMO
 ========================================= */
 
-const aiDemoStart =
-    document.getElementById("ai-demo-start");
+const aiDemoForm =
+    document.getElementById("ai-demo-form");
 
-const aiDemoStartTitle =
-    document.getElementById("ai-demo-start-title");
+const aiDemoDraft =
+    document.getElementById("ai-demo-draft");
 
-const aiDemoStartDescription =
-    document.getElementById("ai-demo-start-description");
+const aiDemoSend =
+    document.getElementById("ai-demo-send");
 
-const aiDemoStartArrow =
-    document.getElementById("ai-demo-start-arrow");
+const aiDemoInstructions =
+    document.getElementById("ai-demo-instructions");
+
+const aiDemoChatBody =
+    document.getElementById("ai-demo-chat-body");
+
+const aiDemoDraftRow =
+    document.getElementById("ai-demo-draft-row");
+
+const aiDemoParticipantRow =
+    document.getElementById("ai-demo-participant-row");
+
+const aiDemoParticipantMessage =
+    document.getElementById("ai-demo-participant-message");
 
 const aiDemoAiRow =
     document.getElementById("ai-demo-ai-row");
@@ -325,10 +337,14 @@ function randomlyAssignAiCondition() {
 }
 
 
-/* RUN ONE CONDITION */
+/* SHOW ONE CONDITION */
 
 function showAiCondition(condition) {
+    const selectedCondition =
+        aiDemoConditions[condition];
+
     if (
+        !selectedCondition ||
         !aiDemoTyping ||
         !aiDemoResponse ||
         !aiDemoResult ||
@@ -343,36 +359,23 @@ function showAiCondition(condition) {
     clearTimeout(aiDemoTimeout);
     clearTimeout(aiResultTimeout);
 
-    /*
-      Make the AI row visible.
-    */
-
+    // Reveal the AI row.
     aiDemoAiRow.classList.remove("ai-row-hidden");
+    aiDemoAiRow.setAttribute("aria-busy", "true");
 
-    /*
-      Reset the previous response and result.
-    */
-
+    // Reset the previous response and result.
     aiDemoResponse.classList.remove("visible");
     aiDemoResult.classList.remove("visible");
 
+    aiDemoResponse.textContent = "";
     aiDemoResponse.style.display = "none";
     aiDemoResult.style.display = "none";
 
-    /*
-      Start typing.
-    */
-
+    // Show the AI's typing indicator.
     aiDemoTyping.style.display = "flex";
 
-    /*
-      Wait five seconds, then show the example response.
-    */
-
+    // Show the reply after five seconds.
     aiDemoTimeout = setTimeout(() => {
-        const selectedCondition =
-            aiDemoConditions[currentAiCondition];
-
         aiDemoTyping.style.display = "none";
 
         aiDemoResponse.textContent =
@@ -382,63 +385,78 @@ function showAiCondition(condition) {
             selectedCondition.label;
 
         aiDemoResponse.style.display = "block";
+        aiDemoAiRow.setAttribute("aria-busy", "false");
 
         requestAnimationFrame(() => {
             aiDemoResponse.classList.add("visible");
         });
 
-        /*
-          Reveal the condition shortly after the response.
-        */
-
+        // Reveal the condition shortly after the reply.
         aiResultTimeout = setTimeout(() => {
             aiDemoResult.style.display = "grid";
 
             requestAnimationFrame(() => {
                 aiDemoResult.classList.add("visible");
             });
+
+            if (aiDemoInstructions) {
+                aiDemoInstructions.textContent =
+                    "Use “Try the other condition” below to compare the replies.";
+            }
         }, 650);
 
     }, 5000);
 }
 
 
-/* =========================================
-   START DEMO ONLY WHEN CLICKED
-========================================= */
+/* SEND THE PREFILLED MESSAGE */
 
-function startAiDemo() {
-    if (aiDemoStarted) {
+function startAiDemo(event) {
+    event.preventDefault();
+
+    if (
+        aiDemoStarted ||
+        !aiDemoDraft ||
+        !aiDemoSend ||
+        !aiDemoChatBody ||
+        !aiDemoParticipantRow ||
+        !aiDemoParticipantMessage
+    ) {
+        return;
+    }
+
+    const message =
+        aiDemoDraft.value.trim();
+
+    if (!message) {
         return;
     }
 
     aiDemoStarted = true;
 
-    if (aiDemoStart) {
-        aiDemoStart.classList.add("started");
-        aiDemoStart.disabled = true;
+    // Hide the participant's animated draft bubble.
+    if (aiDemoDraftRow) {
+        aiDemoDraftRow.hidden = true;
     }
 
-    if (aiDemoStartTitle) {
-        aiDemoStartTitle.textContent =
-            "An example conversation";
-    }
+    // Move the draft into the conversation.
+    aiDemoParticipantMessage.textContent = message;
 
-    if (aiDemoStartDescription) {
-        aiDemoStartDescription.textContent =
-            "Compare how the chatbot responds in the two conditions.";
-    }
+    aiDemoChatBody.hidden = false;
+    aiDemoParticipantRow.hidden = false;
 
-    if (aiDemoStartArrow) {
-        aiDemoStartArrow.setAttribute(
-            "aria-hidden",
-            "true"
-        );
-    }
+    // Clear the input and prevent duplicate sends.
+    aiDemoDraft.value = "";
+    aiDemoDraft.placeholder = "Example sent.";
+    aiDemoDraft.rows = 1;
+    aiDemoDraft.classList.add("is-sent");
 
-    /*
-      Randomly choose which example to show first.
-    */
+    aiDemoSend.disabled = true;
+
+    if (aiDemoInstructions) {
+        aiDemoInstructions.textContent =
+            "The chatbot is responding…";
+    }
 
     showAiCondition(
         randomlyAssignAiCondition()
@@ -446,20 +464,27 @@ function startAiDemo() {
 }
 
 
-if (aiDemoStart) {
-    aiDemoStart.addEventListener(
-        "click",
+if (aiDemoForm) {
+    aiDemoForm.addEventListener(
+        "submit",
         startAiDemo
     );
 }
 
 
-/* =========================================
-   TRY OTHER CONDITION
-========================================= */
+/* TRY THE OTHER CONDITION */
 
 if (aiDemoSwitch) {
     aiDemoSwitch.addEventListener("click", () => {
+        if (!aiDemoStarted) {
+            return;
+        }
+
+        if (aiDemoInstructions) {
+            aiDemoInstructions.textContent =
+                "The chatbot is showing the other response…";
+        }
+
         const otherCondition =
             currentAiCondition === "support"
                 ? "partner"
@@ -467,73 +492,6 @@ if (aiDemoSwitch) {
 
         showAiCondition(otherCondition);
     });
-}
-
-
-/* =========================================
-   FAKE CHATBOX POPUP
-========================================= */
-
-const fakeChatInput =
-    document.getElementById("fake-chat-input");
-
-const fakeChatSend =
-    document.getElementById("fake-chat-send");
-
-const fakeChatPopup =
-    document.getElementById("fake-chat-popup");
-
-const fakeChatPopupButton =
-    document.getElementById("fake-chat-popup-button");
-
-
-function openFakeChatPopup() {
-    if (!fakeChatPopup) {
-        return;
-    }
-
-    fakeChatPopup.classList.add("visible");
-
-    fakeChatPopup.setAttribute(
-        "aria-hidden",
-        "false"
-    );
-}
-
-
-function closeFakeChatPopup() {
-    if (!fakeChatPopup) {
-        return;
-    }
-
-    fakeChatPopup.classList.remove("visible");
-
-    fakeChatPopup.setAttribute(
-        "aria-hidden",
-        "true"
-    );
-}
-
-
-if (fakeChatInput) {
-    fakeChatInput.addEventListener(
-        "click",
-        openFakeChatPopup
-    );
-}
-
-if (fakeChatSend) {
-    fakeChatSend.addEventListener(
-        "click",
-        openFakeChatPopup
-    );
-}
-
-if (fakeChatPopupButton) {
-    fakeChatPopupButton.addEventListener(
-        "click",
-        closeFakeChatPopup
-    );
 }
 
 

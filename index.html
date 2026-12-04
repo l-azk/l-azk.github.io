@@ -196,19 +196,17 @@ title:
 
 
     <!-- =========================
-     HUMAN & COMPUTER VISION
-========================== -->
+         HUMAN & COMPUTER VISION
+    ========================== -->
 
     <article class="project vision-project reveal">
 
         <div class="project-header">
-
             <h3>Human &amp; Computer Vision</h3>
 
             <div class="project-meta-simple">
                 <p>Perception &amp; Cognition Lab · UBC</p>
             </div>
-
         </div>
 
         <div class="shadow-project-question">
@@ -220,7 +218,6 @@ title:
         <div class="shadow-project-main">
 
             <div class="shadow-project-copy">
-
                 <div class="project-body">
 
                     <p>
@@ -246,7 +243,6 @@ title:
                     </p>
 
                 </div>
-
             </div>
 
             <figure class="vision-stimulus">
@@ -255,7 +251,6 @@ title:
                     alt="Experimental scene showing multiple shadows on grass." loading="lazy" decoding="async">
 
                 <figcaption class="stimulus-caption">
-
                     <span>
                         How many objects cast these shadows?
                     </span>
@@ -263,7 +258,6 @@ title:
                     <span>
                         Experimental stimulus
                     </span>
-
                 </figcaption>
 
             </figure>
@@ -277,7 +271,7 @@ title:
          AI & ROMANTIC RELATIONSHIPS
     ========================== -->
 
-    <article class="project text-project reveal">
+    <article class="project text-project relationship-project reveal">
 
         <div class="project-header">
             <h3>AI &amp; Romantic Relationships</h3>
@@ -298,6 +292,7 @@ title:
             </div>
 
             <div class="text-project-body project-body">
+
                 <p>
                     When you’re upset with someone, it can feel good to hear
                     that you’re right. AI chatbots can offer that reassurance.
@@ -319,6 +314,7 @@ title:
                     effects carry into a conversation between the partners
                     themselves.
                 </p>
+
             </div>
 
         </div>
@@ -332,27 +328,15 @@ title:
 
     <div class="ai-demo reveal" id="ai-demo">
 
-        <button class="ai-demo-start" id="ai-demo-start" type="button">
-            <span class="ai-demo-start-copy">
-                <span class="ai-demo-start-title" id="ai-demo-start-title">
-                    See an example conversation
-                </span>
-
-                <span class="ai-demo-start-description" id="ai-demo-start-description">
-                    See how the chatbot might respond to a disagreement,
-                    then compare the two conditions.
-                </span>
-            </span>
-
-            <span class="ai-demo-start-arrow" id="ai-demo-start-arrow" aria-hidden="true">
-                →
-            </span>
-        </button>
+        <p class="ai-demo-instructions" id="ai-demo-instructions">
+            Try it out! Send the message below, then compare the two conditions.
+        </p>
 
         <div class="ai-chat">
 
             <div class="ai-chat-topbar">
                 <div class="ai-chat-identity">
+
                     <div class="ai-chat-avatar" aria-hidden="true">
                         AI
                     </div>
@@ -363,72 +347,84 @@ title:
                         </p>
 
                         <p class="ai-chat-status">
-                            Online
+                            Example conversation
                         </p>
                     </div>
+
                 </div>
             </div>
 
-            <div class="ai-chat-body">
+            <!-- Visible chat area before sending. -->
+            <div class="ai-chat-body" id="ai-demo-chat-body">
+                <!-- Chatbot's opening message. -->
+                <div class="chat-row ai-row">
 
-                <div class="chat-row participant-row">
-                    <div class="chat-bubble participant-bubble">
-                        <p>
-                            My partner and I had plans for dinner, but they
-                            cancelled at the last minute to go out with their
-                            friends. I was pretty frustrated.
-                        </p>
+                    <div class="chat-avatar-small" aria-hidden="true">
+                        AI
+                    </div>
+
+                    <div class="chat-bubble ai-bubble">
+                        <p>Hi, how’s it going?</p>
+                    </div>
+
+                </div>
+
+                <!-- Participant's animated bubble before sending. -->
+                <div class="chat-row participant-row" id="ai-demo-draft-row">
+                    <div class="chat-bubble participant-bubble participant-typing" role="status"
+                        aria-label="Message ready to send">
+                        <div class="typing-indicator" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
                     </div>
                 </div>
 
+                <!-- Actual participant message appears after sending. -->
+                <div class="chat-row participant-row" id="ai-demo-participant-row" hidden>
+                    <div class="chat-bubble participant-bubble">
+                        <p id="ai-demo-participant-message"></p>
+                    </div>
+                </div>
+
+                <!-- AI typing indicator and response. -->
                 <div class="chat-row ai-row ai-row-hidden" id="ai-demo-ai-row">
                     <div class="chat-avatar-small" aria-hidden="true">
                         AI
                     </div>
 
                     <div class="chat-bubble ai-bubble">
+
                         <div class="typing-indicator" id="ai-demo-typing" aria-label="AI is typing">
                             <span></span>
                             <span></span>
                             <span></span>
                         </div>
 
-                        <p class="ai-response" id="ai-demo-response"></p>
+                        <p class="ai-response" id="ai-demo-response" aria-live="polite"></p>
+
                     </div>
                 </div>
 
             </div>
 
-            <div class="ai-chat-input">
-                <button class="ai-chat-input-placeholder" id="fake-chat-input" type="button">
-                    Message AI...
-                </button>
+            <!-- Prefilled message and send button. -->
+            <form class="ai-chat-input" id="ai-demo-form">
 
-                <button class="ai-chat-send" id="fake-chat-send" type="button" aria-label="Send message">
+                <textarea class="ai-chat-draft" id="ai-demo-draft" rows="3" readonly
+                    aria-label="Example message, read only">My partner and I had plans for dinner, but they cancelled at the last minute to go out with their friends. I was pretty frustrated.</textarea>
+
+                <button class="ai-chat-send" id="ai-demo-send" type="submit" aria-label="Send example message">
                     ↑
                 </button>
-            </div>
 
-            <div class="fake-chat-popup" id="fake-chat-popup" aria-hidden="true">
-                <div class="fake-chat-popup-card" role="dialog" aria-modal="true"
-                    aria-labelledby="fake-chat-popup-title">
-                    <p class="fake-chat-popup-title" id="fake-chat-popup-title">
-                        Sorry, this isn't a real chatbox!
-                    </p>
-
-                    <p class="fake-chat-popup-text">
-                        I don't have the funds for that.
-                    </p>
-
-                    <button class="fake-chat-popup-button" id="fake-chat-popup-button" type="button">
-                        OK
-                    </button>
-                </div>
-            </div>
+            </form>
 
         </div>
 
         <div class="ai-demo-result" id="ai-demo-result">
+
             <p class="ai-demo-result-label">
                 You were randomly shown
             </p>
@@ -445,6 +441,7 @@ title:
                 Try the other condition
                 <span aria-hidden="true">→</span>
             </button>
+
         </div>
 
     </div>
@@ -454,7 +451,7 @@ title:
          AI & APOLOGIES
     ========================== -->
 
-    <article class="project text-project reveal">
+    <article class="project text-project apology-project reveal">
 
         <div class="project-header">
             <h3>AI &amp; Apologies</h3>
@@ -474,6 +471,7 @@ title:
             </div>
 
             <div class="text-project-body project-body">
+
                 <p>
                     An AI-written apology might say exactly what you wanted
                     to say, and say it better. But would you feel comfortable
@@ -489,6 +487,7 @@ title:
                     it yourself matter, even when you think the AI did a
                     better job?
                 </p>
+
             </div>
 
         </div>
@@ -500,7 +499,7 @@ title:
          SEEING CORRELATION
     ========================== -->
 
-    <article class="project text-project reveal">
+    <article class="project text-project correlation-project reveal">
 
         <div class="project-header">
             <h3>Seeing Correlation</h3>
@@ -519,18 +518,25 @@ title:
                 </p>
             </div>
 
+            <div class="scatterplot-comparison" role="group" aria-label="Comparison of two scatterplot stimuli">
+                <img src="{{ '/assets/images/scatterplot-1.png' | relative_url }}" alt="First scatterplot stimulus."
+                    loading="lazy">
+
+                <span class="scatterplot-versus" aria-hidden="true">
+                    vs.
+                </span>
+
+                <img src="{{ '/assets/images/scatterplot-2.png' | relative_url }}" alt="Second scatterplot stimulus."
+                    loading="lazy">
+            </div>
+
             <div class="text-project-body project-body">
                 <p>
-                    Two scatterplots can show the same correlation but look
-                    vastly different. Does changing the size, colour, brightness,
-                    or shape of the dots affect how we judge that relationship?
+                    Two scatterplots showing the same correlation can look
+                    very different. Does changing the size, colour, brightness,
+                    or shape of the dots affect how we perceive correlation?
+                    Our results suggest that it doesn't!
                 </p>
-
-                <p>
-                    Working with Dr. Ronald Rensink, I study how these visual
-                    properties affect people’s perception of correlation.
-                </p>
-
             </div>
 
         </div>
