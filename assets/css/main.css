@@ -2632,3 +2632,1194 @@ button.ai-chat-send:hover {
 .apology-project .text-project-body {
     max-width: none;
 }
+
+@media (min-width: 951px) {
+    .about-hero-photo {
+        aspect-ratio: 5 / 4;
+    }
+}
+
+/* =========================================
+   DARK BLUE LANDING SCREEN
+========================================= */
+
+.landing-intro {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 100svh;
+
+    color: #d8dfe5;
+    background: #060c14;
+}
+
+/* Moving fallback, visible even before JavaScript loads. */
+.landing-intro::before {
+    content: "";
+
+    position: absolute;
+    inset: -30%;
+    z-index: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse 35% 100% at 35% 45%,
+            rgba(29, 76, 98, 0.55),
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse 22% 80% at 65% 55%,
+            rgba(14, 48, 74, 0.75),
+            transparent 70%
+        ),
+        linear-gradient(
+            125deg,
+            #04080f 15%,
+            #0b2236 52%,
+            #04080f 90%
+        );
+
+    filter: blur(30px);
+
+    animation:
+        landing-fallback-flow 22s ease-in-out infinite alternate;
+}
+
+@keyframes landing-fallback-flow {
+    from {
+        transform:
+            translate3d(-5%, -3%, 0)
+            rotate(-8deg)
+            scale(1.05);
+    }
+
+    to {
+        transform:
+            translate3d(5%, 4%, 0)
+            rotate(7deg)
+            scale(1.15);
+    }
+}
+
+.landing-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 1s ease;
+}
+
+.landing-canvas[hidden] {
+    display: none;
+}
+
+.landing-intro.is-rendering .landing-canvas {
+    opacity: 1;
+}
+
+.landing-intro.is-rendering::before,
+.landing-intro.is-offscreen::before {
+    animation-play-state: paused;
+}
+
+/* Darken the edges gently. */
+.landing-intro::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 30%,
+        rgba(0, 0, 0, 0.3) 100%
+    );
+}
+
+
+/* =========================
+   LANDING TYPOGRAPHY
+========================= */
+
+.landing-inner {
+    position: relative;
+    z-index: 3;
+
+    display: grid;
+
+    grid-template-rows:
+        1fr
+        auto
+        1fr;
+
+    justify-items: center;
+
+    width: 100%;
+    max-width: none;
+    min-height: 100svh;
+
+    margin: 0 auto;
+    padding: 3rem 2rem;
+
+    text-align: center;
+}
+
+.landing-identity {
+    grid-row: 2;
+
+    display: grid;
+
+    grid-template-columns:
+        auto
+        minmax(4rem, 1fr)
+        auto;
+
+    align-items: center;
+
+    gap: clamp(1.25rem, 3vw, 3rem);
+
+    width: min(100%, 58rem);
+
+    transform: translateY(-4svh);
+}
+
+.landing-name {
+    margin: 0;
+
+    font-size: clamp(0.85rem, 1.1vw, 1rem);
+    font-weight: 500;
+
+    line-height: 1.5;
+    letter-spacing: 0.045em;
+
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.landing-divider {
+    display: block;
+
+    height: 1px;
+
+    background: rgba(216, 223, 229, 0.16);
+}
+
+.landing-focus {
+    max-width: 30ch;
+
+    margin: 0;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    font-weight: 400;
+
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+
+    text-align: left;
+}
+
+.landing-affiliation {
+    grid-row: 3;
+    align-self: end;
+
+    max-width: 36rem;
+
+    margin: 0;
+    padding-bottom: 4rem;
+
+    color: rgba(216, 223, 229, 0.7);
+
+    font-size: 0.75rem;
+
+    line-height: 1.7;
+    letter-spacing: 0.055em;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================
+   BOTTOM-CENTER SCROLL PROMPT
+========================= */
+
+.landing-scroll {
+    position: absolute;
+
+    bottom: 1.5rem;
+    left: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 0.4rem;
+
+    padding: 0.35rem 0;
+
+    border: 0;
+
+    color: rgba(216, 223, 229, 0.75);
+
+    font-size: 0.7rem;
+
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    transform: translateX(-50%);
+
+    transition: color 0.2s ease;
+}
+
+.landing-scroll:hover {
+    color: #ffffff;
+    opacity: 1;
+}
+
+.landing-scroll:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 6px;
+}
+
+.landing-scroll > span {
+    font-size: inherit;
+    animation: none;
+}
+
+.landing-scroll .landing-scroll-arrow {
+    font-size: 1.1rem;
+
+    animation:
+        landing-arrow-drift 3s ease-in-out infinite;
+}
+
+@keyframes landing-arrow-drift {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(4px);
+    }
+}
+
+
+/* =========================
+   HIDE NAVIGATION OVER INTRO
+========================= */
+
+body:has(.landing-intro) .site-header {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transform: translateY(-100%);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.35s ease,
+        visibility 0.25s ease;
+}
+
+body:has(.landing-intro) .site-header.is-past-intro {
+    opacity: 1;
+    visibility: visible;
+
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+
+/* =========================
+   EXISTING PAGE BELOW INTRO
+========================= */
+
+.about-hero-title.about-section-title {
+    font-size: var(--font-large-heading);
+    line-height: 0.92;
+
+    white-space: normal;
+}
+
+body:has(.landing-intro) :is(#about, #research, #presentations) {
+    scroll-margin-top: 5rem;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 760px) {
+    .landing-inner {
+        padding: 2rem 1.25rem;
+    }
+
+    .landing-identity {
+        grid-template-columns: minmax(0, 1fr);
+
+        justify-items: center;
+
+        gap: 1.25rem;
+    }
+
+    .landing-divider {
+        width: 3.5rem;
+    }
+
+    .landing-focus {
+        text-align: center;
+    }
+
+    .landing-affiliation {
+        max-width: 27rem;
+
+        padding-bottom: 4rem;
+
+        font-size: 0.65rem;
+    }
+}
+
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .landing-intro::before,
+    .landing-scroll .landing-scroll-arrow {
+        animation: none;
+    }
+
+    .landing-canvas,
+    body:has(.landing-intro) .site-header {
+        transition: none;
+    }
+
+    html:has(.landing-intro) {
+        scroll-behavior: auto;
+    }
+}
+
+/* =========================================
+   NAVY / BLACK / WHITE
+========================================= */
+
+:root {
+    --bg: #ffffff;
+    --text: #000000;
+    --muted: #000000;
+    --line: rgba(0, 0, 0, 0.14);
+    --navy: #071420;
+}
+
+body {
+    isolation: isolate;
+    background: #ffffff;
+    color: #000000;
+}
+
+/*
+   Static white version of the landing texture.
+   JavaScript captures it once, then updates only on resize.
+*/
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    pointer-events: none;
+
+    background-image: var(
+        --page-texture,
+        radial-gradient(
+            ellipse at 35% 50%,
+            #ffffff 20%,
+            #f8f8f8 70%,
+            #ffffff
+        )
+    );
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Black text throughout the white sections. */
+.site-header,
+.site-footer,
+.about-hero-copy,
+.project-body,
+.project-meta-simple,
+.presentation-status,
+.presentation-year,
+.presentation-details,
+.presentation-venue,
+.stimulus-caption,
+.stimulus-easter-egg-text,
+.ai-chat-name,
+.ai-chat-status,
+.ai-demo-instructions,
+.ai-demo-result-label,
+.ai-demo-condition,
+.ai-demo-explanation,
+.ai-demo-switch,
+.fake-chat-popup-title,
+.fake-chat-popup-text,
+.derivative-popup-title {
+    color: #000000;
+}
+
+.site-header {
+    background: rgba(255, 255, 255, 0.96);
+}
+
+.ai-chat,
+.ai-bubble,
+.ai-chat-draft,
+.ai-chat-input-placeholder,
+.ai-demo-result,
+.derivative-popup-card,
+.fake-chat-popup-card {
+    background: #ffffff;
+    color: #000000;
+}
+
+.ai-bubble {
+    border: 1px solid var(--line);
+}
+
+#ai-demo .ai-demo-instructions {
+    background: #ffffff;
+    color: #000000;
+}
+
+.ai-chat-draft::placeholder,
+.ai-chat-input-placeholder::placeholder {
+    color: #000000;
+    opacity: 1;
+}
+
+/* White text on navy components. */
+.participant-bubble,
+.ai-chat-avatar,
+.chat-avatar-small,
+.ai-chat-send,
+.derivative-popup-button,
+.fake-chat-popup-button {
+    background: var(--navy);
+    color: #ffffff;
+}
+
+.typing-indicator span {
+    background: #000000;
+}
+
+.participant-bubble .typing-indicator span {
+    background: #ffffff;
+}
+
+.derivative-popup,
+.fake-chat-popup {
+    background: rgba(7, 20, 32, 0.28);
+}
+
+
+/* =========================================
+   LANDING STRUCTURE
+========================================= */
+
+.landing-scene {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 100svh;
+}
+
+/*
+   Everything inside this section scales together,
+   including the background, text, and character.
+*/
+.landing-intro {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 100svh;
+
+    overflow: hidden;
+
+    background: var(--navy);
+    color: #ffffff;
+
+    transform: scale(var(--landing-scale, 1));
+    transform-origin: center center;
+
+    border-radius: var(--landing-radius, 0px);
+
+    box-shadow:
+        0 18px 65px
+        rgba(7, 20, 32, var(--landing-shadow, 0));
+
+    will-change: transform;
+}
+
+/* Animated fallback if WebGL is unavailable. */
+.landing-intro::before {
+    content: "";
+
+    position: absolute;
+    inset: -25%;
+    z-index: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse 35% 100% at 35% 45%,
+            rgba(25, 65, 89, 0.6),
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse 24% 85% at 65% 55%,
+            rgba(12, 43, 67, 0.8),
+            transparent 70%
+        ),
+        linear-gradient(
+            125deg,
+            #03070d 15%,
+            #0b2236 52%,
+            #03070d 90%
+        );
+
+    filter: blur(30px);
+
+    transform:
+        translate3d(
+            var(--flow-x, 0px),
+            var(--flow-y, 0px),
+            0
+        )
+        scale(1.08);
+}
+
+.landing-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 0.8s ease;
+}
+
+.landing-intro.is-rendering .landing-canvas {
+    opacity: 1;
+}
+
+.landing-canvas[hidden] {
+    display: none;
+}
+
+/* Subtle vignette. */
+.landing-intro::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 30%,
+            rgba(0, 0, 0, 0.32)
+        );
+}
+
+.landing-inner {
+    position: relative;
+    z-index: 3;
+
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    justify-items: center;
+
+    width: 100%;
+    max-width: none;
+    min-height: 100svh;
+
+    margin: 0 auto;
+    padding: 3rem 2rem;
+
+    text-align: center;
+}
+
+.landing-main {
+    grid-row: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 1.75rem;
+
+    width: min(100%, 58rem);
+
+    transform: translateY(-3svh);
+}
+
+.landing-identity {
+    display: grid;
+
+    grid-template-columns:
+        auto
+        minmax(4rem, 1fr)
+        auto;
+
+    align-items: center;
+
+    gap: clamp(1.25rem, 3vw, 3rem);
+
+    width: 100%;
+}
+
+/* Keep every landing text element pure white. */
+.landing-intro,
+.landing-intro h1,
+.landing-intro p,
+.landing-intro a,
+.landing-intro span {
+    color: #ffffff;
+}
+
+.landing-name {
+    margin: 0;
+
+    font-size: clamp(0.85rem, 1.1vw, 1rem);
+    font-weight: 500;
+
+    line-height: 1.5;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+.landing-divider {
+    display: block;
+
+    height: 1px;
+
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.landing-focus {
+    max-width: 30ch;
+
+    margin: 0;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    font-weight: 400;
+
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+
+    text-align: left;
+}
+
+.landing-affiliation {
+    grid-row: 3;
+    align-self: end;
+
+    max-width: 36rem;
+
+    margin: 0;
+    padding-bottom: 4rem;
+
+    opacity: 1;
+
+    font-size: 0.75rem;
+
+    line-height: 1.7;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+}
+
+.landing-scroll {
+    position: absolute;
+
+    bottom: 1.5rem;
+    left: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 0.4rem;
+
+    padding: 0.35rem 0;
+
+    border: 0;
+
+    opacity: 1;
+
+    font-size: 0.7rem;
+
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    transform: translateX(-50%);
+}
+
+.landing-scroll:hover {
+    color: #ffffff;
+    opacity: 1;
+}
+
+.landing-scroll:focus-visible {
+    outline: 1px solid #ffffff;
+    outline-offset: 6px;
+}
+
+.landing-scroll > span {
+    font-size: inherit;
+    animation: none;
+}
+
+.landing-scroll .landing-scroll-arrow {
+    font-size: 1.1rem;
+
+    transform: translateY(var(--arrow-drift, 0px));
+}
+
+
+/* =========================================
+   PIXEL ALBERT
+========================================= */
+
+.pixel-albert {
+    width: 112px;
+
+    flex-shrink: 0;
+
+    transform:
+        translateY(var(--pixel-bob, 0px))
+        rotate(var(--pixel-tilt, 0deg));
+
+    transform-origin: center bottom;
+
+    will-change: transform;
+}
+
+.pixel-albert-art {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    overflow: visible;
+}
+
+.pixel-albert-art image {
+    image-rendering: pixelated;
+}
+
+
+/* =========================================
+   NAVIGATION AFTER LANDING
+========================================= */
+
+/* Applied by JavaScript when the landing is present. */
+body.has-landing-motion .site-header {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 100;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-100%);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.35s ease,
+        visibility 0.25s ease;
+}
+
+body.has-landing-motion .site-header.is-past-intro {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+.about-hero-title.about-section-title {
+    width: 100%;
+    max-width: none;
+
+    font-size: var(--font-large-heading);
+
+    line-height: 0.92;
+
+    white-space: normal;
+}
+
+#about,
+#research,
+#presentations {
+    scroll-margin-top: 5rem;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+
+    .landing-inner {
+        padding: 2rem 1.25rem;
+    }
+
+    .landing-main {
+        gap: 1.5rem;
+    }
+
+    .landing-identity {
+        grid-template-columns: minmax(0, 1fr);
+
+        justify-items: center;
+
+        gap: 1.25rem;
+    }
+
+    .landing-divider {
+        width: 3.5rem;
+    }
+
+    .landing-focus {
+        text-align: center;
+    }
+
+    .landing-affiliation {
+        max-width: 27rem;
+
+        font-size: 0.65rem;
+    }
+
+    .pixel-albert {
+        width: 88px;
+    }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .landing-intro {
+        transform: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .pixel-albert,
+    .landing-scroll .landing-scroll-arrow {
+        transform: none;
+    }
+
+    .landing-canvas,
+    body.has-landing-motion .site-header {
+        transition: none;
+    }
+}
+
+/* Keep scrolling changes limited to a single transform. */
+.landing-intro {
+    transform: translateZ(0);
+    transform-origin: center center;
+
+    border-radius: 0;
+    box-shadow: none;
+
+    transition: none;
+    will-change: transform;
+
+    backface-visibility: hidden;
+}
+
+/* Keep the static texture on its own layer. */
+body::before {
+    transform: translateZ(0);
+}
+
+.landing-canvas {
+    transition: none;
+}
+
+.pixel-albert {
+    transform-origin: center bottom;
+    will-change: transform;
+}
+
+.pixel-albert-art image {
+    image-rendering: pixelated;
+}
+
+/* An opaque header avoids an expensive scrolling blur. */
+.site-header {
+    background: #ffffff;
+
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* Background fallback when WebGL is unavailable. */
+.landing-intro::before {
+    animation: landing-fallback-breathe 12s ease-in-out infinite;
+}
+
+.landing-intro.is-rendering::before {
+    visibility: hidden;
+}
+
+.landing-intro.is-offscreen::before {
+    animation-play-state: paused;
+}
+
+@keyframes landing-fallback-breathe {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1.08);
+    }
+
+    50% {
+        transform: translate3d(20px, -12px, 0) scale(1.12);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .landing-intro::before {
+        animation: none;
+    }
+}
+
+/* Keep the avatar's body completely still. */
+.pixel-albert {
+    transform: none !important;
+    animation: none !important;
+    will-change: auto;
+}
+
+/* Navy navigation with white text. */
+.site-header,
+body.has-landing-motion .site-header {
+    background: var(--navy, #071420);
+    color: #ffffff;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.site-header .site-name,
+.site-header .nav-links a {
+    color: #ffffff;
+}
+
+/* Use the website's existing font throughout the landing. */
+.landing-intro,
+.landing-name,
+.landing-focus,
+.landing-affiliation,
+.landing-scroll {
+    font-family: inherit;
+}
+
+/* Rounded corners return as the landing shrinks. */
+.landing-intro {
+    border-radius: var(--scroll-rounding, 0px) !important;
+}
+
+/* Navy menu with its own animated texture layer. */
+.site-header,
+body.has-landing-motion .site-header {
+    isolation: isolate;
+
+    background: var(--navy, #071420);
+    color: #ffffff;
+
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.nav-texture {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+.nav-texture.is-ready {
+    opacity: 1;
+}
+
+/* Keep navigation above the texture. */
+.site-header .site-nav {
+    position: relative;
+    z-index: 1;
+
+    background: transparent;
+}
+
+.site-header .site-name,
+.site-header .nav-links a {
+    color: #ffffff;
+}
+
+/* Shadow-counting answer reveal. */
+.vision-answer {
+    margin-top: 1rem;
+}
+
+.vision-answer summary {
+    width: fit-content;
+
+    padding: 0.55rem 0.9rem;
+
+    background: var(--navy, #071420);
+    color: #ffffff;
+
+    border-radius: 100px;
+
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.vision-answer summary::-webkit-details-marker {
+    display: none;
+}
+
+.vision-answer summary:focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 4px;
+}
+
+.vision-answer p {
+    margin: 0.75rem 0 0;
+    color: #000000;
+}
+
+.vision-answer .answer-hide {
+    display: none;
+}
+
+.vision-answer[open] .answer-show {
+    display: none;
+}
+
+.vision-answer[open] .answer-hide {
+    display: inline;
+}
+
+/* Question and answer beneath the left-column text. */
+.vision-project .vision-counting {
+    width: 100%;
+    max-width: 540px;
+
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+
+    border-top: 1px solid var(--line);
+}
+
+.vision-project .vision-counting-question {
+    margin: 0 0 0.75rem;
+
+    color: #000000;
+
+    font-size: var(--body-size);
+    font-weight: 500;
+
+    line-height: 1.45;
+}
+
+.vision-project .vision-counting .vision-answer {
+    margin-top: 0;
+}

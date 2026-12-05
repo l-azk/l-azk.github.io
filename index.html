@@ -3,21 +3,155 @@ layout: default
 title:
 ---
 
+<!-- =========================
+     LANDING PAGE
+========================== -->
+
+<div class="landing-scene" id="landing-scene">
+
+    <section
+        class="landing-intro"
+        id="intro"
+        aria-labelledby="landing-name"
+    >
+
+        <canvas
+            class="landing-canvas"
+            id="landing-canvas"
+            aria-hidden="true"
+        ></canvas>
+
+        <div class="landing-inner">
+
+            <div class="landing-main">
+
+                <!--
+                    The same image is used twice:
+                    one layer for the body and one for the waving hand.
+                -->
+                <div class="pixel-albert" aria-hidden="true">
+
+                    <svg
+                        class="pixel-albert-art"
+                        viewBox="150 60 820 1320"
+                        xmlns="http://www.w3.org/2000/svg"
+                        focusable="false"
+                    >
+
+                        <defs>
+
+    <clipPath
+        id="albert-body-clip"
+        clipPathUnits="userSpaceOnUse"
+    >
+        <path
+            clip-rule="evenodd"
+            d="
+                M 0 0
+                H 1064
+                V 1478
+                H 0
+                Z
+
+                M 735 530
+                H 900
+                V 735
+                H 705
+                V 610
+                H 735
+                Z
+            "
+        />
+    </clipPath>
+
+    <clipPath
+        id="albert-hand-clip"
+        clipPathUnits="userSpaceOnUse"
+    >
+        <path
+            d="
+                M 735 530
+                H 900
+                V 735
+                H 705
+                V 610
+                H 735
+                Z
+            "
+        />
+    </clipPath>
+
+</defs>
+
+                        <!-- Stationary body -->
+                        <image
+                            href="{{ '/assets/images/pixel-albert.png' | relative_url }}"
+                            x="0"
+                            y="0"
+                            width="1064"
+                            height="1478"
+                            clip-path="url(#albert-body-clip)"
+                        />
+
+                        <!-- Moving hand -->
+                        <g id="pixel-albert-hand">
+                            <image
+                                href="{{ '/assets/images/pixel-albert.png' | relative_url }}"
+                                x="0"
+                                y="0"
+                                width="1064"
+                                height="1478"
+                                clip-path="url(#albert-hand-clip)"
+                            />
+                        </g>
+
+                    </svg>
+
+                </div>
+
+                <div class="landing-identity">
+
+                    <h1 class="landing-name" id="landing-name">
+                        Albert Z.K. Li
+                    </h1>
+
+                    <span
+                        class="landing-divider"
+                        aria-hidden="true"
+                    ></span>
+
+                    <p class="landing-focus">
+                        Visual perception &amp; human–AI interaction
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="landing-affiliation">
+                Psychology · University of British Columbia
+            </p>
+
+            <a class="landing-scroll" href="#about">
+                <span>Scroll to explore</span>
+                <span class="landing-scroll-arrow" aria-hidden="true">
+                    ↓
+                </span>
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
 <section id="about" class="about-hero">
     <div class="about-hero-inner">
 
         <div class="about-hero-heading">
-            <p class="section-number">00</p>
-
-            <h1 class="about-hero-title" id="interactive-hero-title">
-                <span class="hero-title-shadow" aria-hidden="true">
-                    I study visual perception and human–AI interaction.
-                </span>
-
-                <span class="hero-title-text">
-                    I study visual perception and human–AI interaction.
-                </span>
-            </h1>
+            <h2 class="about-hero-title about-section-title">
+    About
+</h2>
         </div>
 
         <div class="about-hero-profile">
@@ -195,76 +329,102 @@ title:
     </div>
 
 
-    <!-- =========================
-         HUMAN & COMPUTER VISION
-    ========================== -->
+<!-- =========================
+     HUMAN & COMPUTER VISION
+========================== -->
 
-    <article class="project vision-project reveal">
+<article class="project vision-project reveal">
 
-        <div class="project-header">
-            <h3>Human &amp; Computer Vision</h3>
+    <div class="project-header">
 
-            <div class="project-meta-simple">
-                <p>Perception &amp; Cognition Lab · UBC</p>
+        <h3>Human &amp; Computer Vision</h3>
+
+        <div class="project-meta-simple">
+            <p>Perception &amp; Cognition Lab · UBC</p>
+        </div>
+
+    </div>
+
+    <div class="shadow-project-question">
+        <p class="project-question">
+            Can AI count objects from shadows as well as we can?
+        </p>
+    </div>
+
+    <div class="shadow-project-main">
+
+        <!-- LEFT COLUMN -->
+        <div class="shadow-project-copy">
+
+            <div class="project-body">
+
+                <p>
+                    With several light sources, one object can cast several
+                    shadows. So counting shadows won’t necessarily tell you
+                    how many objects are in a scene. Take a look at the image
+                    and try it yourself!
+                </p>
+
+                <p>
+                    In an extension of my shadow research, I’m comparing how
+                    accurately humans and computer vision models can infer
+                    the number of objects from their cast shadows. I became
+                    interested in these comparisons at York University’s
+                    Centre for Vision Research summer school.
+                </p>
+
+                <p>
+                    Our results so far suggest that people are quite accurate
+                    at this task, while the computer vision models we’ve tested
+                    struggle. Could understanding how people solve this task
+                    help us design better AI?
+                </p>
+
             </div>
-        </div>
 
-        <div class="shadow-project-question">
-            <p class="project-question">
-                How many objects are there if you can only see their shadows?
-            </p>
-        </div>
+            <div class="vision-counting">
 
-        <div class="shadow-project-main">
+                <p class="vision-counting-question">
+                    How many objects cast these shadows?
+                </p>
 
-            <div class="shadow-project-copy">
-                <div class="project-body">
+                <details class="vision-answer">
 
-                    <p>
-                        With several light sources, one object can cast several
-                        shadows. So counting shadows won’t necessarily tell you
-                        how many objects are in a scene. Take a look at the image
-                        and try it yourself!
-                    </p>
+                    <summary>
+                        <span class="answer-show">
+                            Click here to view the answer
+                        </span>
 
-                    <p>
-                        In an extension of my shadow research, I’m comparing how
-                        accurately humans and computer vision models can infer
-                        the number of objects from their cast shadows. I became
-                        interested in these comparisons at York University’s
-                        Centre for Vision Research summer school.
-                    </p>
+                        <span class="answer-hide">
+                            Hide answer
+                        </span>
+                    </summary>
 
                     <p>
-                        Our results so far suggest that people are quite accurate
-                        at this task, while the computer vision models we’ve tested
-                        struggle. Could understanding how people solve this task
-                        help us design better AI?
+                        <strong>5 objects</strong> cast these shadows.
                     </p>
 
-                </div>
+                </details>
+
             </div>
 
-            <figure class="vision-stimulus">
-
-                <img src="{{ '/assets/images/shadow-counting-stimulus.png' | relative_url }}"
-                    alt="Experimental scene showing multiple shadows on grass." loading="lazy" decoding="async">
-
-                <figcaption class="stimulus-caption">
-                    <span>
-                        How many objects cast these shadows?
-                    </span>
-
-                    <span>
-                        Experimental stimulus
-                    </span>
-                </figcaption>
-
-            </figure>
-
         </div>
 
-    </article>
+        <!-- RIGHT COLUMN -->
+        <figure class="vision-stimulus">
+
+            <img
+                src="{{ '/assets/images/shadow-counting-stimulus.png' | relative_url }}"
+                alt="Multiple cast shadows on grass. How many objects produced them?"
+                loading="lazy"
+                decoding="async"
+            >
+
+        </figure>
+
+    </div>
+
+</article>
 
 
     <!-- =========================
@@ -535,7 +695,6 @@ title:
                     Two scatterplots showing the same correlation can look
                     very different. Does changing the size, colour, brightness,
                     or shape of the dots affect how we perceive correlation?
-                    Our results suggest that it doesn't!
                 </p>
             </div>
 
