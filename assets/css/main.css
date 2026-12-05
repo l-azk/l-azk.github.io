@@ -3850,3 +3850,88 @@ body.has-landing-motion .site-header {
         width: 114px;
     }
 }
+
+/* Equal-width text columns around a centered line. */
+.landing-identity {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: clamp(1rem, 3vw, 3rem);
+
+    width: 100%;
+}
+
+.landing-name,
+.landing-focus {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+
+    margin: 0;
+}
+
+.landing-name {
+    text-align: right;
+}
+
+.landing-focus {
+    text-align: left;
+}
+
+.landing-divider {
+    width: 100%;
+    justify-self: center;
+}
+
+/* Keep the mobile layout stacked and centered. */
+@media (max-width: 760px) {
+    .landing-identity {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+    }
+
+    .landing-name,
+    .landing-focus {
+        text-align: center;
+    }
+
+    .landing-divider {
+        width: 3.5rem;
+    }
+}
+
+.landing-focus {
+    width: 13ch;
+    max-width: 100%;
+
+    justify-self: start;
+    text-align: left;
+}
+
+@media (max-width: 760px) {
+    .landing-focus {
+        justify-self: center;
+        text-align: center;
+    }
+}
+
+.landing-identity .landing-focus {
+    width: max-content;
+    min-width: max-content;
+    max-width: none;
+}
+
+.landing-identity .landing-focus > span {
+    display: block;
+
+    white-space: nowrap;
+
+    font: inherit;
+    letter-spacing: inherit;
+}
