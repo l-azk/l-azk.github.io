@@ -3823,3 +3823,30 @@ body.has-landing-motion .site-header {
 .vision-project .vision-counting .vision-answer {
     margin-top: 0;
 }
+
+.pixel-albert {
+    margin-inline: auto;
+    align-self: center;
+}
+
+.landing-main {
+    justify-self: center;
+    align-items: center;
+    margin-inline: auto;
+}
+
+.pixel-albert {
+    width: 145px;
+
+    align-self: center;
+    margin-inline: auto;
+
+    left: auto;
+    right: auto;
+}
+
+@media (max-width: 760px) {
+    .pixel-albert {
+        width: 114px;
+    }
+}
